@@ -116,7 +116,7 @@ export function Hero() {
           <Button 
             asChild
             size="lg"
-            className="w-full sm:w-auto bg-white text-bg-dark hover:bg-white/90 border-none px-8"
+            className="w-full sm:w-auto bg-white text-bg-dark hover:bg-white/90 border-none px-6 sm:px-10 py-4 h-auto min-h-[56px] whitespace-normal text-center leading-relaxed"
           >
             <Link href="/journeys">
               What would you like to focus on today?
