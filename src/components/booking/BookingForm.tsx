@@ -96,7 +96,7 @@ export function BookingForm({
           <select
             value={selectedProgram}
             onChange={(event) => setSelectedProgram(event.target.value)}
-            className="h-12 rounded-sm border border-border/60 bg-bg-primary px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent"
+            className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
           >
             {PROGRAMS.map((program) => (
               <option key={program.id} value={program.id}>
@@ -113,7 +113,7 @@ export function BookingForm({
           <select
             value={selectedGuide}
             onChange={(event) => setSelectedGuide(event.target.value)}
-            className="h-12 rounded-sm border border-border/60 bg-bg-primary px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent"
+            className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
           >
             <option value="">Best match for me</option>
             {guideOptions.map((guide) => (
@@ -150,7 +150,7 @@ export function BookingForm({
             name="message"
             rows={5}
             placeholder="Tell us about injuries, stress, goals, schedule, or anything you want your guide to know."
-            className="rounded-sm border border-border/60 bg-bg-primary px-4 py-3 font-body text-sm text-text-primary placeholder:text-text-secondary/50 focus:outline-none focus:ring-1 focus:ring-accent"
+            className="rounded-sm border border-border/80 bg-accent-sage/5 px-4 py-3 font-body text-sm text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
           />
         </label>
       </div>
@@ -159,7 +159,7 @@ export function BookingForm({
         <p className="font-body text-xs text-text-secondary leading-relaxed max-w-md">
           No payment is collected here. We will confirm the best session, guide, and time before booking.
         </p>
-        <Button type="submit" size="lg" className="bg-text-primary text-white hover:bg-text-secondary">
+        <Button type="submit" size="lg" className="bg-accent-sage text-white hover:bg-accent-sage-dark shadow-sm">
           Request Booking
         </Button>
       </div>
@@ -178,7 +178,7 @@ function Field({
       </span>
       <input
         {...props}
-        className="h-12 rounded-sm border border-border/60 bg-bg-primary px-4 font-body text-sm text-text-primary placeholder:text-text-secondary/50 focus:outline-none focus:ring-1 focus:ring-accent"
+        className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
       />
     </label>
   );
@@ -212,8 +212,8 @@ function SegmentedControl<T extends string>({
               className={cn(
                 "min-h-11 rounded-sm border px-3 py-2 font-body text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent",
                 isActive
-                  ? "border-text-primary bg-text-primary text-white"
-                  : "border-border/60 bg-bg-primary text-text-secondary hover:border-text-primary hover:text-text-primary"
+                  ? "border-accent-sage bg-accent-sage text-white shadow-sm"
+                  : "border-border/80 bg-accent-sage/5 text-text-secondary hover:border-accent-sage/50 hover:text-accent-sage-dark"
               )}
               aria-pressed={isActive}
             >
