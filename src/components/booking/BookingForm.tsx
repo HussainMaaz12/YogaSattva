@@ -48,15 +48,15 @@ export function BookingForm({
 
   if (submitted) {
     return (
-      <div className="bg-white border border-border/40 rounded-sm p-8 md:p-12 text-center">
-        <CheckCircle2 className="w-10 h-10 text-accent-sage-dark mx-auto mb-6" />
-        <h2 className="font-display text-3xl md:text-4xl tracking-tight text-text-primary mb-4">
+      <div className="bg-black/40 backdrop-blur-2xl border border-white/10 rounded-xl p-8 md:p-16 text-center shadow-2xl">
+        <CheckCircle2 className="w-12 h-12 text-accent-sage mx-auto mb-6" />
+        <h2 className="font-display text-3xl md:text-5xl tracking-tight text-white mb-6">
           Your request is received.
         </h2>
-        <p className="font-body text-sm md:text-base text-text-secondary leading-relaxed max-w-xl mx-auto mb-8">
+        <p className="font-body text-sm md:text-lg text-white/80 leading-relaxed max-w-xl mx-auto mb-10">
           A YogaSattva guide will review your preferences and follow up with a personalized first-session recommendation.
         </p>
-        <Button asChild>
+        <Button asChild className="bg-white text-bg-dark hover:bg-white/90">
           <Link href="/programs">
             Continue Exploring
             <ArrowRight className="w-4 h-4 ml-2" />
@@ -72,15 +72,15 @@ export function BookingForm({
         event.preventDefault();
         setSubmitted(true);
       }}
-      className="bg-white border border-border/40 rounded-sm p-6 md:p-10"
+      className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl p-6 md:p-12 shadow-2xl"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
         <Field label="Name" name="name" autoComplete="name" required />
         <Field label="Email" name="email" type="email" autoComplete="email" required />
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
         <Field label="Age" name="age" type="number" min={13} max={100} />
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 mt-4">
           <SegmentedControl
             label="Booking Type"
             options={BOOKING_TYPES}
@@ -89,42 +89,44 @@ export function BookingForm({
           />
         </div>
 
-        <label className="flex flex-col gap-2">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-secondary">
+        <label className="flex flex-col gap-3 mt-2">
+          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white/70">
             Program
           </span>
           <select
             value={selectedProgram}
             onChange={(event) => setSelectedProgram(event.target.value)}
-            className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
+            className="h-14 rounded-lg border border-white/20 bg-white/5 px-4 font-body text-sm text-white focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors appearance-none"
+            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.2em' }}
           >
             {PROGRAMS.map((program) => (
-              <option key={program.id} value={program.id}>
+              <option key={program.id} value={program.id} className="bg-bg-dark text-white">
                 {program.title}
               </option>
             ))}
           </select>
         </label>
 
-        <label className="flex flex-col gap-2">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-secondary">
+        <label className="flex flex-col gap-3 mt-2">
+          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white/70">
             Preferred Guide
           </span>
           <select
             value={selectedGuide}
             onChange={(event) => setSelectedGuide(event.target.value)}
-            className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
+            className="h-14 rounded-lg border border-white/20 bg-white/5 px-4 font-body text-sm text-white focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors appearance-none"
+            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.2em' }}
           >
-            <option value="">Best match for me</option>
+            <option value="" className="bg-bg-dark text-white">Best match for me</option>
             {guideOptions.map((guide) => (
-              <option key={guide.id} value={guide.id}>
+              <option key={guide.id} value={guide.id} className="bg-bg-dark text-white">
                 {guide.name}
               </option>
             ))}
           </select>
         </label>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 mt-4">
           <SegmentedControl
             label="Wellness Goal"
             options={GOALS.map((goal) => goal.id)}
@@ -133,7 +135,7 @@ export function BookingForm({
           />
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 mt-4">
           <SegmentedControl
             label="Preferred Practice Time"
             options={TIMES}
@@ -142,24 +144,24 @@ export function BookingForm({
           />
         </div>
 
-        <label className="md:col-span-2 flex flex-col gap-2">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-secondary">
+        <label className="md:col-span-2 flex flex-col gap-3 mt-4">
+          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white/70">
             Notes
           </span>
           <textarea
             name="message"
             rows={5}
             placeholder="Tell us about injuries, stress, goals, schedule, or anything you want your guide to know."
-            className="rounded-sm border border-border/80 bg-accent-sage/5 px-4 py-3 font-body text-sm text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
+            className="rounded-lg border border-white/20 bg-white/5 px-5 py-4 font-body text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors resize-none"
           />
         </label>
       </div>
 
-      <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="font-body text-xs text-text-secondary leading-relaxed max-w-md">
+      <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-white/10">
+        <p className="font-body text-sm text-white/60 leading-relaxed max-w-md text-center md:text-left">
           No payment is collected here. We will confirm the best session, guide, and time before booking.
         </p>
-        <Button type="submit" size="lg" className="bg-accent-sage text-white hover:bg-accent-sage-dark shadow-sm">
+        <Button type="submit" size="lg" className="w-full md:w-auto bg-accent-sage text-white hover:bg-accent-sage-dark shadow-xl hover:shadow-accent-sage/20 px-12 h-14 rounded-lg">
           Request Booking
         </Button>
       </div>
@@ -172,13 +174,13 @@ function Field({
   ...props
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
-    <label className="flex flex-col gap-2">
-      <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-secondary">
+    <label className="flex flex-col gap-3">
+      <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white/70">
         {label}
       </span>
       <input
         {...props}
-        className="h-12 rounded-sm border border-border/80 bg-accent-sage/5 px-4 font-body text-sm text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
+        className="h-14 rounded-lg border border-white/20 bg-white/5 px-5 font-body text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-accent-sage focus:border-accent-sage transition-colors"
       />
     </label>
   );
@@ -197,10 +199,10 @@ function SegmentedControl<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="text-[10px] uppercase tracking-[0.2em] font-semibold text-text-secondary mb-3">
+      <legend className="text-[11px] uppercase tracking-[0.2em] font-semibold text-white/70 mb-4">
         {label}
       </legend>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {options.map((option) => {
           const isActive = value === option;
 
@@ -210,10 +212,10 @@ function SegmentedControl<T extends string>({
               type="button"
               onClick={() => onChange(option)}
               className={cn(
-                "min-h-11 rounded-sm border px-3 py-2 font-body text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent",
+                "min-h-[3rem] rounded-lg border px-4 py-2 font-body text-xs md:text-sm transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-sage",
                 isActive
-                  ? "border-accent-sage bg-accent-sage text-white shadow-sm"
-                  : "border-border/80 bg-accent-sage/5 text-text-secondary hover:border-accent-sage/50 hover:text-accent-sage-dark"
+                  ? "border-accent-sage bg-accent-sage text-white shadow-lg shadow-accent-sage/20 font-semibold"
+                  : "border-white/10 bg-white/5 text-white/70 hover:border-white/30 hover:bg-white/10 hover:text-white"
               )}
               aria-pressed={isActive}
             >
