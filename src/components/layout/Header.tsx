@@ -18,7 +18,6 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const isLightHero =
-    pathname === "/book" ||
     pathname === "/journal" ||
     pathname.startsWith("/journal/") ||
     pathname === "/philosophy" ||
