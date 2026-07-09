@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* YogaSattva Design Tokens (LOCKED) */
+  --color-bg-primary: #FAF8F5;
+  --color-bg-secondary: #F4F0EA;
+  --color-bg-dark: #1F1F1D;
+
+  --color-text-primary: #1F1F1D;
+  --color-text-secondary: #666561;
+
+  --color-accent-sage: #7A9E8B;
+  --color-accent-sage-dark: #66785F;
+  --color-accent-gold: #C8A97E;
+
+  --color-border-hairline: #E4DED5;
+
+  --color-success: #7FA88F;
+  --color-error: #D96B6B;
+
+  /* shadcn/ui defaults mapped to brand tokens where appropriate */
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-bg-primary);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-primary);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-accent-sage);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--color-bg-secondary);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-bg-secondary);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-accent-gold);
+  --accent-foreground: var(--color-bg-dark);
+  --destructive: var(--color-error);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--color-border-hairline);
+  --input: var(--color-border-hairline);
+  --ring: var(--color-accent-sage);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: var(--color-bg-dark);
+  --foreground: var(--color-bg-primary);
+  --card: var(--color-bg-dark);
+  --card-foreground: var(--color-bg-primary);
+  --popover: var(--color-bg-dark);
+  --popover-foreground: var(--color-bg-primary);
+  --primary: var(--color-accent-sage);
+  --primary-foreground: #FFFFFF;
+  --secondary: #2A2A28;
+  --secondary-foreground: var(--color-bg-primary);
+  --muted: #2A2A28;
+  --muted-foreground: #A1A1AA;
+  --accent: var(--color-accent-gold);
+  --accent-foreground: var(--color-bg-dark);
+  --destructive: var(--color-error);
+  --destructive-foreground: #FFFFFF;
+  --border: #2A2A28;
+  --input: #2A2A28;
+  --ring: var(--color-accent-sage);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* YogaSattva Custom Brand Colors */
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-dark: var(--color-bg-dark);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-accent-sage: var(--color-accent-sage);
+  --color-accent-sage-dark: var(--color-accent-sage-dark);
+  --color-accent-gold: var(--color-accent-gold);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-manrope);
+  --font-sans: var(--font-inter);
+
+  /* Shadows */
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-overlay: var(--shadow-overlay);
+
+  /* Spacing */
+  --spacing-section-sm: var(--spacing-section-sm);
+  --spacing-section-md: var(--spacing-section-md);
+  --spacing-section-lg: var(--spacing-section-lg);
+
+  /* Z-index */
+  --z-base: var(--z-base);
+  --z-elevated: var(--z-elevated);
+  --z-dropdown: var(--z-dropdown);
+  --z-sticky: var(--z-sticky);
+  --z-overlay: var(--z-overlay);
+  --z-modal: var(--z-modal);
+
+  /* Easing and Durations */
+  --ease-standard: var(--ease-standard);
+  --ease-smooth: var(--ease-smooth);
+  --default-transition-duration: var(--duration-normal);
+
+  /* Shadows (Ultra-delicate elevations) */
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --shadow-overlay: 0 10px 40px rgba(0, 0, 0, 0.06);
+
+  /* Spacing Scale (Editorial, Breathing Room) */
+  --spacing-section-sm: 80px;
+  --spacing-section-md: 120px;
+  --spacing-section-lg: 200px;
+  
+  /* Z-index scale */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-dropdown: 40;
+  --z-sticky: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+
+  /* Animation timing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+  --duration-cinematic: 2500ms;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2 {
+    @apply font-display font-normal;
+  }
+  
+  h3, h4, h5, h6 {
+    @apply font-body font-normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

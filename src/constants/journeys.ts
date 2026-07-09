@@ -1,0 +1,147 @@
+export type Journey = {
+  id: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  featuredImage: string;
+  featuredProgram: string;
+  featuredTeacher: string;
+  teacherId?: string;
+  teacherImage: string;
+  ctaText: string;
+  ctaLink: string;
+  duration: string;
+  intensity: "Low" | "Medium" | "High";
+  highlights: string[];
+  videoPreviewUrl?: string;
+};
+
+export const JOURNEYS: Journey[] = [
+  {
+    id: "beginner",
+    title: "Beginner",
+    shortDescription: "Start your practice with foundational alignment.",
+    fullDescription: "Build a strong, safe foundation. Learn the core principles of breathwork and postural alignment before progressing to more complex asanas.",
+    featuredImage: "/images/unsplash-1599901860904-17e6ed7083a0.jpg",
+    featuredProgram: "The Foundations Collection",
+    featuredTeacher: "Elena Rossi",
+    teacherId: "elena-rossi",
+    teacherImage: "/images/unsplash-1544005313-94ddf0286df2.jpg",
+    ctaText: "Start the Foundation",
+    ctaLink: "/journeys?intent=beginner",
+    duration: "4 Weeks",
+    intensity: "Low",
+    highlights: ["Master basic alignments", "Develop breath awareness", "Build core stability"],
+  },
+  {
+    id: "weight-loss",
+    title: "Weight Loss",
+    shortDescription: "Dynamic flows to build heat and burn energy.",
+    fullDescription: "Ignite your inner fire. These vigorous vinyasa sequences are designed to elevate your heart rate, build lean muscle, and promote metabolic health.",
+    featuredImage: "/images/unsplash-1603988363607-e1e4a66962c6.jpg",
+    featuredProgram: "Ignite Vinyasa",
+    featuredTeacher: "Marcus Chen",
+    teacherId: "marcus-chen",
+    teacherImage: "/images/unsplash-1506794778202-cad84cf45f1d.jpg",
+    ctaText: "Ignite Your Practice",
+    ctaLink: "/journeys?intent=weight-loss",
+    duration: "6 Weeks",
+    intensity: "High",
+    highlights: ["Elevate heart rate", "Increase metabolism", "Build lean muscle"],
+  },
+  {
+    id: "mind-meditation",
+    title: "Mind & Meditation",
+    shortDescription: "Cultivate stillness and mental clarity.",
+    fullDescription: "Escape the noise. A curated blend of guided meditations, Yoga Nidra, and breathwork to reduce cortisol and center your mind.",
+    featuredImage: "/images/unsplash-1528319725582-ddc096101511.jpg",
+    featuredProgram: "The Stillness Project",
+    featuredTeacher: "Sarah Jenkins",
+    teacherId: "sarah-jenkins",
+    teacherImage: "/images/unsplash-1531746020798-e6953c6e8e04.jpg",
+    ctaText: "Find Stillness",
+    ctaLink: "/journeys?intent=mind-meditation",
+    duration: "Ongoing",
+    intensity: "Low",
+    highlights: ["Reduce cortisol levels", "Enhance mental focus", "Deep nervous system reset"],
+  },
+  {
+    id: "healing-recovery",
+    title: "Healing & Recovery",
+    shortDescription: "Gentle practices for rehabilitation.",
+    fullDescription: "Nurture your body. Restorative yoga and somatic movements tailored for injury recovery, chronic pain management, and deep relaxation.",
+    featuredImage: "/images/unsplash-1518611012118-696072aa579a.jpg",
+    featuredProgram: "Restorative Healing",
+    featuredTeacher: "Dr. Maya Patel",
+    teacherId: "maya-patel",
+    teacherImage: "/images/unsplash-1573496359142-b8d87734a5a2.jpg",
+    ctaText: "Begin Recovery",
+    ctaLink: "/journeys?intent=healing-recovery",
+    duration: "8 Weeks",
+    intensity: "Low",
+    highlights: ["Somatic tension release", "Injury rehabilitation", "Gentle joint mobility"],
+  },
+  {
+    id: "strength-flexibility",
+    title: "Strength & Flexibility",
+    shortDescription: "Unlock your body's full potential.",
+    fullDescription: "Bridge the gap between mobility and power. Challenging holds and deep stretching to redefine your physical limits.",
+    featuredImage: "/images/unsplash-1552196563-55259259a60b.jpg",
+    featuredProgram: "Power & Grace",
+    featuredTeacher: "David Kim",
+    teacherId: "david-kim",
+    teacherImage: "/images/unsplash-1500648767791-00dcc994a43e.jpg",
+    ctaText: "Build Strength",
+    ctaLink: "/journeys?intent=strength-flexibility",
+    duration: "12 Weeks",
+    intensity: "High",
+    highlights: ["Increase active range of motion", "Develop functional strength", "Advanced bind preparation"],
+  },
+  {
+    id: "womens-wellness",
+    title: "Women's Wellness",
+    shortDescription: "Practices tailored to female physiology.",
+    fullDescription: "Honor your cycle. Specialized sequences focusing on hormonal balance, prenatal care, and pelvic floor health.",
+    featuredImage: "/images/unsplash-1517438476312-10d79c077509.jpg",
+    featuredProgram: "The Goddess Flow",
+    featuredTeacher: "Amara Singh",
+    teacherId: "amara-singh",
+    teacherImage: "/images/unsplash-1438761681033-6461ffad8d80.jpg",
+    ctaText: "Honor Your Body",
+    ctaLink: "/journeys?intent=womens-wellness",
+    duration: "Ongoing",
+    intensity: "Medium",
+    highlights: ["Hormonal cycle syncing", "Pelvic floor strengthening", "Prenatal modifications"],
+  },
+  {
+    id: "retreat-immersion",
+    title: "Retreat & Immersion",
+    shortDescription: "Deepen your practice through intensive study.",
+    fullDescription: "Step away from daily life. Immersive, multi-day journeys combining intensive physical practice, philosophy, and community.",
+    featuredImage: "/images/unsplash-1545389336-cf090694435e.jpg",
+    featuredProgram: "Bali Winter Immersion",
+    featuredTeacher: "The Master Collective",
+    teacherImage: "/images/unsplash-1522075469751-3a6694fb2f61.jpg",
+    ctaText: "Explore Retreats",
+    ctaLink: "/journeys?intent=retreat-immersion",
+    duration: "7 Days",
+    intensity: "Medium",
+    highlights: ["Daily intensive practice", "Philosophical study", "Global community connection"],
+  },
+  {
+    id: "advanced",
+    title: "Advanced Practice",
+    shortDescription: "Master complex arm balances and inversions.",
+    fullDescription: "Take flight. For seasoned practitioners looking to safely explore advanced asanas, transitions, and deep energetic locks.",
+    featuredImage: "/images/unsplash-1591228127791-8e2eaef098d3.jpg",
+    featuredProgram: "Flight & Float",
+    featuredTeacher: "Julian Vance",
+    teacherId: "julian-vance",
+    teacherImage: "/images/unsplash-1507003211169-0a1dd7228f2d.jpg",
+    ctaText: "Challenge Yourself",
+    ctaLink: "/journeys?intent=advanced",
+    duration: "Ongoing",
+    intensity: "High",
+    highlights: ["Arm balance mastery", "Inversion safety and technique", "Advanced energetic bandhas"],
+  },
+];
